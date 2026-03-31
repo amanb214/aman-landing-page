@@ -1,0 +1,234 @@
+import React from "react";
+
+export default function AmanLandingPage() {
+  const stats = [
+    { label: "Years researching markets", value: "6+" },
+    { label: "Equities & ETFs analyzed", value: "30+" },
+    { label: "Signals ranked weekly", value: "50–100+" },
+    { label: "False signals reduced", value: "~25%" },
+  ];
+
+  const focusAreas = [
+    {
+      title: "Equity Research",
+      text: "Fundamental, technical, and multi-timeframe analysis focused on valuation gaps, trend quality, and investable opportunities."
+    },
+    {
+      title: "Quantitative Systems",
+      text: "Rule-based models and ranking frameworks designed to turn noisy market inputs into more disciplined decisions."
+    },
+    {
+      title: "Options & Positioning",
+      text: "Institutional sweep, block, and sentiment analysis to interpret conviction, positioning, and short-term trade intent."
+    },
+    {
+      title: "AI-Enhanced Research",
+      text: "Using Python and AI-assisted workflows to speed up analysis, translate strategy logic, and build practical financial tools."
+    },
+  ];
+
+  const projects = [
+    {
+      title: "Global Sourcing Optimization",
+      tag: "Excel · Optimization · Supply Chain",
+      text: "Modeled cost-optimal supplier allocation using constraints on pricing, freight, exchange rates, and capacity.",
+      details: `Problem: Identify the lowest-cost supplier mix to fulfill a 10M lb contract under changing pricing conditions and supply constraints.
+
+Approach: Developed an Excel optimization model evaluating four scenarios including pre/post pandemic pricing and international sourcing. Incorporated constraints such as mix percentages, supplier capacity, freight costs, and currency exchange rates.
+
+Key Insight: Introducing international suppliers and optimizing mix constraints significantly reduced total cost compared to US-only sourcing strategies.
+
+Conclusion: Demonstrated that global diversification and constraint-based optimization can materially improve margins under volatile pricing environments.`,
+      files: [
+        { name: "View Assignment", href: "/files/global-sourcing-assignment.pdf" },
+        { name: "View Model", href: "/files/global-sourcing-model.xlsx" },
+        { name: "View Write-Up", href: "/files/global-sourcing-memorandum.docx" }
+      ]
+    },
+    {
+      title: "Retail Operations Simulation",
+      tag: "Excel · Simulation · Operations",
+      text: "Designed a queue simulation to evaluate staffing, throughput, and profitability across scenarios.",
+      details: `Problem: Evaluate how staffing configurations impact profitability and customer wait times in a retail setting.
+
+Approach: Built a line queue simulation model using Excel to simulate 30 days of operations, incorporating variables such as arrival rates, product mix, pricing, and costs. Tested multiple scenarios including 2 stations, 2 + 1 hybrid station, and 3 full-service stations.
+
+Key Insight: Adding a third full-service station increased average profit from ~$11K to ~$16K while reducing wait times from ~80 minutes to ~7 minutes.
+
+Conclusion: Recommended implementing a third full-service station to maximize throughput, minimize wait times, and drive the highest profitability.`,
+      files: [
+        { name: "View Assignment", href: "/files/retail-operations-assignment.pdf" },
+        { name: "View Model", href: "/files/retail-operations-model.xlsx" },
+        { name: "View Write-Up", href: "/files/retail-operations-memorandum.docx" }
+      ]
+    },
+    {
+      title: "Institutional Options Flow Analyzer",
+      tag: "Python · Options Flow · Signal Engine",
+      text: "Built an analysis engine that aggregates sweeps, block trades, and sentiment inputs.",
+      details: "Engineered a system to track institutional options activity including sweeps, blocks, and repeat trades. Designed scoring logic based on premium concentration, call/put imbalance, and positioning signals to identify high-conviction setups.",
+      files: []
+    }
+  ];
+
+  const [activeProject, setActiveProject] = React.useState(null);
+
+  const experience = [
+    {
+      role: "Independent Investment Analyst",
+      period: "2019 — Present",
+      bullets: [
+        "Designed and maintained multi-factor market models evaluating equities and ETFs across 3–5 timeframes.",
+        "Built a proprietary framework to rank 50–100+ trading signals per week based on conviction and setup quality.",
+        "Applied quantitative filtering and process refinement across market regimes to improve consistency and reduce false signals.",
+        "Converted a 1,000+ line ThinkorSwim trading system into Pine Script using AI-assisted translation, reducing manual analysis time by ~35%."
+      ]
+    },
+    {
+      role: "Sales Associate — BevMo",
+      period: "Dec 2022 — Jan 2025",
+      bullets: [
+        "Delivered tailored product recommendations to 30–50 customers per shift, increasing repeat purchases.",
+        "Collaborated with vendors on promotional campaigns, improving product sell-through.",
+        "Conducted inventory audits across hundreds of SKUs, reducing shrink within assigned sections."
+      ]
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-white">
+      <section id="top" className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.25),transparent_30%),radial-gradient(circle_at_left,rgba(16,185,129,0.18),transparent_28%),linear-gradient(to_bottom,rgba(255,255,255,0.02),rgba(255,255,255,0))]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-8 md:px-10">
+          <header className="flex items-center py-4">
+            <nav className="flex gap-6 text-sm text-white/70">
+              <a href="#top" className="transition hover:text-white">About</a>
+              <a href="#experience" className="transition hover:text-white">Experience</a>
+              <a href="#portfolio" className="transition hover:text-white">Portfolio</a>
+              <a href="#contact" className="transition hover:text-white">Let’s Connect</a>
+            </nav>
+          </header>
+
+          <div className="flex flex-col items-center justify-center gap-8 py-20 text-center md:py-28">
+            <img
+              src="https://via.placeholder.com/180"
+              alt="Aman Bhullar"
+              className="h-40 w-40 rounded-full object-cover border border-white/10"
+            />
+
+            <div className="max-w-2xl">
+              <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
+                Yo, I’m Aman Bhullar.
+              </h1>
+              <p className="mt-4 text-lg text-white/70">
+                Welcome to my space.
+              </p>
+              <p className="mt-6 text-base leading-8 text-white/70">
+                I’m an Economics graduate focused on finance, equity research, and systematic trading. I build practical tools using Python, quantitative models, and AI-assisted workflows to better understand markets and improve investment decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" className="mx-auto max-w-7xl px-6 py-20 md:px-10">
+        <div className="grid gap-8 md:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <div className="text-sm uppercase tracking-[0.28em] text-white/40">Experience</div>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Background</h2>
+          </div>
+          <div className="space-y-5">
+            {experience.map((item) => (
+              <div key={item.role} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                  <h3 className="text-xl font-medium">{item.role}</h3>
+                  <div className="text-sm text-white/45">{item.period}</div>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm leading-7 text-white/65">
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/60" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" className="mx-auto max-w-7xl px-6 py-8 md:px-10 md:py-12">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div className="text-sm uppercase tracking-[0.28em] text-white/40">Portfolio</div>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Selected work across markets, models, and AI-enabled finance.</h2>
+          </div>
+          
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {projects.map((project) => (
+            <div
+              key={project.title}
+              onClick={() => setActiveProject(project)}
+              className="cursor-pointer group rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-white/20"
+            >
+              <div className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">{project.tag}</div>
+              <h3 className="mt-4 text-xl font-medium leading-8">{project.title}</h3>
+              <p className="mt-4 text-sm leading-7 text-white/65">{project.text}</p>
+              <div className="mt-8 text-sm text-white/45">Click to view details</div>
+            </div>
+          ))}
+        </div>
+
+        {activeProject && (
+          <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-6 z-50" onClick={() => setActiveProject(null)}>
+            <div className="bg-neutral-900 max-w-2xl w-full rounded-2xl p-6" onClick={(e) => e.stopPropagation()}>
+              <h3 className="text-2xl font-semibold">{activeProject.title}</h3>
+              <p className="mt-4 text-white/70">{activeProject.details}</p>
+
+              {activeProject.files.length > 0 && (
+                <div className="mt-6 space-y-2">
+                  {activeProject.files.map((file) => (
+                    <a
+                      key={file.name}
+                      href={file.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block border border-white/10 rounded-xl px-4 py-2 text-sm text-white/70 transition hover:bg-white/5"
+                    >
+                      {file.name}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <button
+                className="mt-6 px-4 py-2 border border-white/20 rounded-xl"
+                onClick={() => setActiveProject(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section id="contact" className="mx-auto max-w-7xl px-6 py-20 md:px-10">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div className="text-sm uppercase tracking-[0.28em] text-white/40">Let’s Connect</div>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Open to meaningful collaborations or good conversations—let’s connect.</h2>
+          </div>
+          
+        </div>
+
+        <div className="flex flex-col gap-4 text-sm text-white/70">
+          <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="mailto:abhullar97@gmail.com">abhullar97@gmail.com</a>
+          <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="https://www.linkedin.com/in/aman-bhullar-50100b164" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </section>
+    </div>
+  );
+}
