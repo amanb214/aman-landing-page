@@ -111,14 +111,14 @@ Conclusion: Recommended implementing a third full-service station to maximize th
 
           <div className="flex flex-col items-center justify-center gap-8 py-20 text-center md:py-28">
             <img
-              src="https://via.placeholder.com/180"
+              src="/amanheadshot.jpg"
               alt="Aman Bhullar"
               className="h-40 w-40 rounded-full object-cover border border-white/10"
             />
 
             <div className="max-w-2xl">
               <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
-                Yo, I’m Aman Bhullar.
+                Yo, I’m Aman.
               </h1>
               <p className="mt-4 text-lg text-white/70">
                 Welcome to my space.
