@@ -76,8 +76,8 @@ Conclusion: Recommended implementing a third full-service station to maximize th
         },
         {
           sources: [
-            "/screenshots/Screenshot 2026-12-08 164848.png",
-            "/screenshots/Screenshot 2026-12-08 165010.png"
+            "/screenshots/Screenshot 2026-12-08 165200.png",
+            "/screenshots/Screenshot 2026-12-08 165213.png"
           ],
           title: "Ticker Filter",
           description: "A screening tool for digging into one stock or the whole market. Users filter a day's institutional orders by ticker, minimum premium, calls or puts, order type, buyer or seller, days to expiration, and whether the trade looks like a new position. Results come back sorted by premium. A summary bar flags when one contract makes up an unusual share of the buying.\n\nMy role: Came up with the idea for the page."
@@ -85,7 +85,7 @@ Conclusion: Recommended implementing a third full-service station to maximize th
         {
           src: "/screenshots/Screenshot 2026-12-08 164848.png",
           title: "iPhone & iPad app",
-          description: "A mobile version of the platform. The left panel lists the day's biggest net buyers and sellers of options premium. The ticker view plots dark-pool price levels on an intraday chart and tags each level as accumulation or distribution. A gamma panel shows the call wall, put wall, and flip level.\n\nMy role: Built the first beta in React Native (Expo). The founder finished it into the production app shown here."
+          description: "A mobile version of the platform. The left panel lists the day's biggest net buyers and sellers of options premium. The ticker view plots dark-pool price levels on an intraday chart and tags each level as accumulation or distribution. A gamma panel shows the call wall, put wall, and flip level.\n\nMy role: Built the first beta in React Native (Expo). The founder finished it into the production app shown here.\n\nDisclaimer: Not financial advice."
         }
       ]
     }
@@ -318,6 +318,9 @@ Conclusion: Recommended implementing a third full-service station to maximize th
                           className="max-h-[72vh] w-full rounded-xl border border-white/10 bg-black/30 object-contain"
                         />
                       )}
+                      <p className="mt-3 text-center text-sm italic text-white/50">
+                        Historical market data as of December 8, 2026. Displayed for demonstration purposes only.
+                      </p>
                       <figcaption className="mt-5">
                         <h4 className="text-xl font-medium">{screenshot.title}</h4>
                         <p className="mt-3 whitespace-pre-line text-base leading-8 text-white/65">
