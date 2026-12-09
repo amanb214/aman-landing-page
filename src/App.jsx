@@ -67,7 +67,27 @@ Conclusion: Recommended implementing a third full-service station to maximize th
       tag: "Python · Options Flow · Signal Engine",
       text: "Built an analysis engine that aggregates sweeps, block trades, and sentiment inputs.",
       details: "Engineered a system to track institutional options activity including sweeps, blocks, and repeat trades. Designed scoring logic based on premium concentration, call/put imbalance, and positioning signals to identify high-conviction setups.",
-      files: []
+      files: [],
+      screenshots: [
+        {
+          src: "/screenshots/Screenshot 2026-12-08 165010.png",
+          title: "Flow Trade (Sweep Flow)",
+          description: "The page users land on after logging in. It groups each day's institutional sweeps by stock and grades each one from A+ to D. Each card shows the contract, the premium, how strong the conviction looks, and a one-line read of the setup, such as whether the trade goes with or against the stock's current momentum. Filter buttons narrow the board to clean, caution or contrarian setups.\n\nMy role: Co-designed and helped set up the page."
+        },
+        {
+          sources: [
+            "/screenshots/Screenshot 2026-12-08 164848.png",
+            "/screenshots/Screenshot 2026-12-08 165010.png"
+          ],
+          title: "Ticker Filter",
+          description: "A screening tool for digging into one stock or the whole market. Users filter a day's institutional orders by ticker, minimum premium, calls or puts, order type, buyer or seller, days to expiration, and whether the trade looks like a new position. Results come back sorted by premium. A summary bar flags when one contract makes up an unusual share of the buying.\n\nMy role: Came up with the idea for the page."
+        },
+        {
+          src: "/screenshots/Screenshot 2026-12-08 164848.png",
+          title: "iPhone & iPad app",
+          description: "A mobile version of the platform. The left panel lists the day's biggest net buyers and sellers of options premium. The ticker view plots dark-pool price levels on an intraday chart and tags each level as accumulation or distribution. A gamma panel shows the call wall, put wall, and flip level.\n\nMy role: Built the first beta in React Native (Expo). The founder finished it into the production app shown here."
+        }
+      ]
     }
   ];
 
@@ -118,7 +138,7 @@ Conclusion: Recommended implementing a third full-service station to maximize th
 
             <div className="max-w-2xl">
               <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
-                Yo, I’m Aman.
+                Hi, I’m Aman.
               </h1>
               <p className="mt-4 text-lg text-white/70">
                 Welcome to my space.
@@ -177,6 +197,15 @@ Conclusion: Recommended implementing a third full-service station to maximize th
               <div className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">{project.tag}</div>
               <h3 className="mt-4 text-xl font-medium leading-8">{project.title}</h3>
               <p className="mt-4 text-sm leading-7 text-white/65">{project.text}</p>
+              {project.screenshots?.[0] && (
+                <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
+                  <img
+                    src={project.screenshots[0].sources?.[0] || project.screenshots[0].src}
+                    alt={project.screenshots[0].title}
+                    className="h-44 w-full object-cover object-top"
+                  />
+                </div>
+              )}
               <div className="mt-8 text-sm text-white/45">Click to view details</div>
             </div>
           ))}
@@ -184,22 +213,39 @@ Conclusion: Recommended implementing a third full-service station to maximize th
 
         {activeProject && (
           <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-6 z-50" onClick={() => setActiveProject(null)}>
-            <div className="bg-neutral-900 max-w-2xl w-full rounded-2xl p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="bg-neutral-900 max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6" onClick={(e) => e.stopPropagation()}>
               <h3 className="text-2xl font-semibold">{activeProject.title}</h3>
               <p className="mt-4 text-white/70">{activeProject.details}</p>
 
-              {activeProject.files.length > 0 && (
-                <div className="mt-6 space-y-2">
-                  {activeProject.files.map((file) => (
-                    <a
-                      key={file.name}
-                      href={file.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block border border-white/10 rounded-xl px-4 py-2 text-sm text-white/70 transition hover:bg-white/5"
-                    >
-                      {file.name}
-                    </a>
+              {activeProject.screenshots?.length > 0 && (
+                <div className="mt-6 space-y-8">
+                  {activeProject.screenshots.map((screenshot) => (
+                    <figure key={screenshot.sources?.join("|") || screenshot.src}>
+                      {screenshot.sources ? (
+                        <div className="grid gap-3 md:grid-cols-2">
+                          {screenshot.sources.map((source) => (
+                            <img
+                              key={source}
+                              src={source}
+                              alt={`${screenshot.title} screenshot`}
+                              className="max-h-[70vh] w-full rounded-xl border border-white/10 object-contain bg-black/30"
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <img
+                          src={screenshot.src}
+                          alt={screenshot.title}
+                          className="max-h-[70vh] w-full rounded-xl border border-white/10 object-contain bg-black/30"
+                        />
+                      )}
+                      <figcaption className="mt-4">
+                        <h4 className="text-lg font-medium">{screenshot.title}</h4>
+                        <p className="mt-2 whitespace-pre-line text-sm leading-7 text-white/65">
+                          {screenshot.description}
+                        </p>
+                      </figcaption>
+                    </figure>
                   ))}
                 </div>
               )}
