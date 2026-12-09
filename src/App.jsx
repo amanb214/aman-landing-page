@@ -92,8 +92,19 @@ Conclusion: Recommended implementing a third full-service station to maximize th
   ];
 
   const [activeProject, setActiveProject] = React.useState(null);
+  const [activeProjectTab, setActiveProjectTab] = React.useState("Overview");
 
   const experience = [
+    {
+      role: "Product & App Development Contributor — Option Drift",
+      period: "2025 — Present",
+      bullets: [
+        "Co-designed and helped set up Flow Trade, the platform’s main page, which grades institutional options sweeps from A+ to D and pairs each with a trade plan based on gamma, dark-pool, and volatility levels.",
+        "Came up with the idea for Ticker Filter, a screening page that sorts institutional sweeps, blocks, and splits by ticker, premium, order type, and aggressor side.",
+        "Built the first beta of the iPhone and iPad app in React Native (Expo), which became the foundation for the production app.",
+        "Worked with the founder to turn real-time options market data into a subscription analytics platform for active traders."
+      ]
+    },
     {
       role: "Independent Investment Analyst",
       period: "2019 — Present",
@@ -187,12 +198,15 @@ Conclusion: Recommended implementing a third full-service station to maximize th
           
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid items-stretch gap-5 md:grid-cols-3">
           {projects.map((project) => (
             <div
               key={project.title}
-              onClick={() => setActiveProject(project)}
-              className="cursor-pointer group rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-white/20"
+              onClick={() => {
+                setActiveProject(project);
+                setActiveProjectTab("Overview");
+              }}
+              className="cursor-pointer group flex h-full flex-col rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-white/20"
             >
               <div className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">{project.tag}</div>
               <h3 className="mt-4 text-xl font-medium leading-8">{project.title}</h3>
@@ -206,29 +220,94 @@ Conclusion: Recommended implementing a third full-service station to maximize th
                   />
                 </div>
               )}
-              <div className="mt-8 text-sm text-white/45">Click to view details</div>
+              <div className="mt-auto pt-8 text-sm text-white/45">Click to view details</div>
             </div>
           ))}
         </div>
 
         {activeProject && (
-          <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-6 z-50" onClick={() => setActiveProject(null)}>
-            <div className="bg-neutral-900 max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6" onClick={(e) => e.stopPropagation()}>
-              <h3 className="text-2xl font-semibold">{activeProject.title}</h3>
-              <p className="mt-4 text-white/70">{activeProject.details}</p>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6" onClick={() => setActiveProject(null)}>
+            <div
+              className="max-h-[94vh] w-[96vw] max-w-6xl overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900 p-5 sm:p-8"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-2xl font-semibold sm:text-3xl">{activeProject.title}</h3>
+                <button
+                  className="shrink-0 rounded-lg border border-white/20 px-3 py-1.5 text-sm text-white/70 transition hover:bg-white/10"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close project details"
+                >
+                  Close
+                </button>
+              </div>
+
+              {activeProject.files.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+                  {["Overview", "Excel Model", "Write-Up"].map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveProjectTab(tab)}
+                      className={`rounded-lg px-4 py-2 text-sm transition ${
+                        activeProjectTab === tab
+                          ? "bg-emerald-400/15 text-emerald-200 border border-emerald-300/20"
+                          : "border border-white/10 text-white/65 hover:bg-white/5"
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeProject.files.length === 0 || activeProjectTab === "Overview" ? (
+                <p className="mt-5 whitespace-pre-line leading-7 text-white/70">{activeProject.details}</p>
+              ) : activeProjectTab === "Excel Model" ? (
+                <div className="mt-6">
+                  {activeProject.files
+                    .filter((file) => file.name.toLowerCase() === "view model")
+                    .map((file) => (
+                      <a
+                        key={file.href}
+                        href={file.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex rounded-xl border border-white/10 px-5 py-3 text-sm text-white/75 transition hover:bg-white/5"
+                      >
+                        Open Excel Model
+                      </a>
+                    ))}
+                </div>
+              ) : (
+                <div className="mt-6">
+                  {activeProject.files
+                    .filter((file) => file.name.toLowerCase() === "view write-up")
+                    .map((file) => (
+                      <a
+                        key={file.href}
+                        href={file.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex rounded-xl border border-white/10 px-5 py-3 text-sm text-white/75 transition hover:bg-white/5"
+                      >
+                        Open Write-Up
+                      </a>
+                    ))}
+                </div>
+              )}
 
               {activeProject.screenshots?.length > 0 && (
-                <div className="mt-6 space-y-8">
+                <div className="mt-8 space-y-10">
                   {activeProject.screenshots.map((screenshot) => (
                     <figure key={screenshot.sources?.join("|") || screenshot.src}>
                       {screenshot.sources ? (
-                        <div className="grid gap-3 md:grid-cols-2">
+                        <div className="grid gap-4 md:grid-cols-2">
                           {screenshot.sources.map((source) => (
                             <img
                               key={source}
                               src={source}
                               alt={`${screenshot.title} screenshot`}
-                              className="max-h-[70vh] w-full rounded-xl border border-white/10 object-contain bg-black/30"
+                              className="max-h-[72vh] w-full rounded-xl border border-white/10 bg-black/30 object-contain"
                             />
                           ))}
                         </div>
@@ -236,12 +315,12 @@ Conclusion: Recommended implementing a third full-service station to maximize th
                         <img
                           src={screenshot.src}
                           alt={screenshot.title}
-                          className="max-h-[70vh] w-full rounded-xl border border-white/10 object-contain bg-black/30"
+                          className="max-h-[72vh] w-full rounded-xl border border-white/10 bg-black/30 object-contain"
                         />
                       )}
-                      <figcaption className="mt-4">
-                        <h4 className="text-lg font-medium">{screenshot.title}</h4>
-                        <p className="mt-2 whitespace-pre-line text-sm leading-7 text-white/65">
+                      <figcaption className="mt-5">
+                        <h4 className="text-xl font-medium">{screenshot.title}</h4>
+                        <p className="mt-3 whitespace-pre-line text-base leading-8 text-white/65">
                           {screenshot.description}
                         </p>
                       </figcaption>
@@ -249,13 +328,6 @@ Conclusion: Recommended implementing a third full-service station to maximize th
                   ))}
                 </div>
               )}
-
-              <button
-                className="mt-6 px-4 py-2 border border-white/20 rounded-xl"
-                onClick={() => setActiveProject(null)}
-              >
-                Close
-              </button>
             </div>
           </div>
         )}
@@ -273,6 +345,7 @@ Conclusion: Recommended implementing a third full-service station to maximize th
         <div className="flex flex-col gap-4 text-sm text-white/70">
           <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="mailto:abhullar97@gmail.com">abhullar97@gmail.com</a>
           <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="https://www.linkedin.com/in/aman-bhullar-50100b164" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="/AmanBhullarResume2026.pdf" target="_blank" rel="noreferrer">View Resume</a>
         </div>
       </section>
     </div>
