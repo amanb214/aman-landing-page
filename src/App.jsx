@@ -157,6 +157,14 @@ export default function AmanLandingPage() {
     setActiveProjectTab("Overview");
   };
 
+  // For links to a project (cards, "View Project"): open the modal in place,
+  // but let modified clicks (new tab/window) follow the real #slug link.
+  const handleProjectLinkClick = (event, slug) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    openProject(slug);
+  };
+
   const closeProject = React.useCallback(() => {
     // Opened from a card on this page: step back so Back/Forward stay intuitive.
     if (window.history.state?.projectModal) {
@@ -187,31 +195,32 @@ export default function AmanLandingPage() {
   const experience = [
     {
       role: "Product & App Development Contributor — Option Drift",
-      period: "2025 — Present",
+      period: "2025 – Present",
+      projectSlug: "options-flow-analyzer",
       bullets: [
-        "Co-designed and helped set up Flow Trade, the platform’s main page, which grades institutional options sweeps from A+ to D and pairs each with a trade plan based on gamma, dark-pool, and volatility levels.",
-        "Came up with the idea for Ticker Filter, a screening page that sorts institutional sweeps, blocks, and splits by ticker, premium, order type, and aggressor side.",
-        "Built the first beta of the iPhone and iPad app in React Native (Expo), which became the foundation for the production app.",
-        "Worked with the founder to turn real-time options market data into a subscription analytics platform for active traders."
+        "Co-designed Flow Trade, an institutional options analytics dashboard that grades options sweeps from A+ to D and pairs them with trade plans based on gamma exposure, dark-pool activity, and volatility levels.",
+        "Conceptualized Ticker Filter, a screening tool for institutional sweeps, blocks, and splits based on ticker, premium, order type, and aggressor side, now one of the platform’s four primary features.",
+        "Developed the initial iOS and iPadOS application prototype using React Native (Expo), establishing the foundation for the production application.",
+        "Collaborated with the founder to translate real-time options market data into a commercial subscription-based analytics platform for active traders."
       ]
     },
     {
-      role: "Independent Investment Analyst",
-      period: "2019 — Present",
+      role: "Investment Analyst — Independent Research",
+      period: "2019 – Present",
       bullets: [
-        "Designed and maintained multi-factor market models evaluating equities and ETFs across 3–5 timeframes.",
-        "Built a proprietary framework to rank 50–100+ trading signals per week based on conviction and setup quality.",
-        "Applied quantitative filtering and process refinement across market regimes to improve consistency and reduce false signals.",
-        "Converted a 1,000+ line ThinkorSwim trading system into Pine Script using AI-assisted translation, reducing manual analysis time by ~35%."
+        "Designed and maintained multi-factor investment models evaluating 30+ equities and ETFs across 3–5 timeframes to improve signal consistency and decision discipline.",
+        "Built a proprietary scoring framework ranking 50–100+ trade signals per week to improve risk-reward selectivity and reduce low-conviction trades.",
+        "Developed and validated systematic trading strategies across multiple market regimes, reducing false signals by approximately 25% through rule refinement and quantitative filtering.",
+        "Converted a 1,000+ line ThinkScript trading system into Pine Script using AI-assisted translation, reducing manual analysis time by approximately 35%."
       ]
     },
     {
       role: "Sales Associate — BevMo",
-      period: "Dec 2022 — Jan 2025",
+      period: "December 2022 – January 2025",
       bullets: [
-        "Delivered tailored product recommendations to 30–50 customers per shift, increasing repeat purchases.",
-        "Collaborated with vendors on promotional campaigns, improving product sell-through.",
-        "Conducted inventory audits across hundreds of SKUs, reducing shrink within assigned sections."
+        "Delivered tailored product recommendations to 30–50 customers per shift, supporting customer satisfaction and repeat purchases.",
+        "Collaborated with vendors on promotional campaigns to improve product sell-through.",
+        "Conducted inventory audits across hundreds of SKUs to support inventory accuracy and reduce shrink."
       ]
     }
   ];
@@ -230,12 +239,19 @@ export default function AmanLandingPage() {
             </nav>
           </header>
 
-          <div className="flex flex-col items-center justify-center gap-8 py-20 text-center md:py-28">
-            <img
-              src="/amanheadshot.jpg"
-              alt="Aman Bhullar"
-              className="h-40 w-40 rounded-full object-cover border border-white/10"
-            />
+          <div className="flex flex-col items-center justify-center gap-8 pb-10 pt-20 text-center md:pb-16 md:pt-28">
+            <picture>
+              <source srcSet="/aman-headshot-2026.webp" type="image/webp" />
+              <img
+                src="/aman-headshot-2026.jpg"
+                alt="Portrait of Aman Bhullar in a gray suit and burgundy tie, smiling outdoors"
+                width="480"
+                height="480"
+                decoding="async"
+                fetchPriority="high"
+                className="h-[150px] w-[150px] rounded-full border border-emerald-200/25 object-cover object-center shadow-[0_0_0_4px_rgba(255,255,255,0.03),0_12px_40px_-12px_rgba(16,185,129,0.22)] md:h-48 md:w-48"
+              />
+            </picture>
 
             <div className="max-w-2xl">
               <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
@@ -245,7 +261,7 @@ export default function AmanLandingPage() {
                 Investment Research · Quantitative Finance · Financial Technology
               </p>
               <p className="mt-6 text-base leading-8 text-white/70">
-                I’m an Economics graduate focused on finance, equity research, and systematic trading. I build practical tools using Python, quantitative models, and AI-assisted workflows to better understand markets and improve investment decisions.
+                I’m an Economics graduate focused on investment research, quantitative finance, and systematic trading. I combine financial analysis, Python, and quantitative modeling to build tools that turn complex market data into actionable insights.
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
@@ -279,16 +295,26 @@ export default function AmanLandingPage() {
               <div key={item.role} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
                 <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
                   <h3 className="text-xl font-medium">{item.role}</h3>
-                  <div className="text-sm text-white/45">{item.period}</div>
+                  <div className="shrink-0 text-sm text-white/45 md:pt-1">{item.period}</div>
                 </div>
                 <ul className="mt-5 space-y-3 text-sm leading-7 text-white/65">
                   {item.bullets.map((bullet) => (
                     <li key={bullet} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/60" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
                       <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
+                {item.projectSlug && (
+                  <a
+                    href={`#${item.projectSlug}`}
+                    onClick={(event) => handleProjectLinkClick(event, item.projectSlug)}
+                    className="group mt-6 inline-flex items-center gap-2 text-sm text-white/55 transition hover:text-emerald-200"
+                  >
+                    View Project
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -311,12 +337,7 @@ export default function AmanLandingPage() {
               <a
                 key={project.slug}
                 href={`#${project.slug}`}
-                onClick={(event) => {
-                  // Let modified clicks (new tab/window) use the real link.
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-                  event.preventDefault();
-                  openProject(project.slug);
-                }}
+                onClick={(event) => handleProjectLinkClick(event, project.slug)}
                 aria-label={`View project: ${project.title}`}
                 className="group flex h-full flex-col rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-emerald-300/30 hover:shadow-[0_12px_40px_-12px_rgba(16,185,129,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/50"
               >
