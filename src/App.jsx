@@ -1,5 +1,88 @@
 import React from "react";
 
+const SECTION_IDS = ["about", "experience", "portfolio", "contact"];
+const RESUME_HREF = "/AmanBhullarResume2026.pdf";
+
+// Each project's slug is its deep link: https://aman-bhullar.com/#<slug>
+// previewImage: optional card/overview image path (e.g. "/screenshots/global-sourcing.png").
+// Leave null until a real screenshot is added to public/screenshots.
+const projects = [
+  {
+    slug: "options-flow-analyzer",
+    title: "Institutional Options Flow Analyzer",
+    tag: "Python · Options Flow · Signal Engine",
+    text: "Built an analysis engine that aggregates sweeps, block trades, and sentiment inputs.",
+    details: "Engineered a system to track institutional options activity including sweeps, blocks, and repeat trades. Designed scoring logic based on premium concentration, call/put imbalance, and positioning signals to identify high-conviction setups.",
+    liveLink: { label: "Visit Live Platform (Login Required)", href: "https://optiondrift.net" },
+    files: [],
+    screenshots: [
+      {
+        src: "/screenshots/Screenshot 2026-12-08 165010.png",
+        title: "Flow Trade (Sweep Flow)",
+        description: "The page users land on after logging in. It groups each day's institutional sweeps by stock and grades each one from A+ to D. Each card shows the contract, the premium, how strong the conviction looks, and a one-line read of the setup, such as whether the trade goes with or against the stock's current momentum. Filter buttons narrow the board to clean, caution or contrarian setups.\n\nMy role: Co-designed and helped set up the page."
+      },
+      {
+        sources: [
+          "/screenshots/Screenshot 2026-12-08 165200.png",
+          "/screenshots/Screenshot 2026-12-08 165213.png"
+        ],
+        title: "Ticker Filter",
+        description: "A screening tool for digging into one stock or the whole market. Users filter a day's institutional orders by ticker, minimum premium, calls or puts, order type, buyer or seller, days to expiration, and whether the trade looks like a new position. Results come back sorted by premium. A summary bar flags when one contract makes up an unusual share of the buying.\n\nMy role: Came up with the idea for the page."
+      },
+      {
+        src: "/screenshots/Screenshot 2026-12-08 164848.png",
+        title: "iPhone & iPad app",
+        description: "A mobile version of the platform. The left panel lists the day's biggest net buyers and sellers of options premium. The ticker view plots dark-pool price levels on an intraday chart and tags each level as accumulation or distribution. A gamma panel shows the call wall, put wall, and flip level.\n\nMy role: Built the first beta in React Native (Expo). The founder finished it into the production app shown here.\n\nDisclaimer: Not financial advice."
+      }
+    ]
+  },
+  {
+    slug: "global-sourcing-optimization",
+    title: "Global Sourcing Optimization",
+    tag: "Excel · Optimization · Supply Chain",
+    text: "Modeled cost-optimal supplier allocation using constraints on pricing, freight, exchange rates, and capacity.",
+    details: `Problem: Identify the lowest-cost supplier mix to fulfill a 10M lb contract under changing pricing conditions and supply constraints.
+
+Approach: Developed an Excel optimization model evaluating four scenarios including pre/post pandemic pricing and international sourcing. Incorporated constraints such as mix percentages, supplier capacity, freight costs, and currency exchange rates.
+
+Key Insight: Introducing international suppliers and optimizing mix constraints significantly reduced total cost compared to US-only sourcing strategies.
+
+Conclusion: Demonstrated that global diversification and constraint-based optimization can materially improve margins under volatile pricing environments.`,
+    previewImage: null,
+    files: [
+      { name: "View Assignment", href: "/files/global-sourcing-assignment.pdf" },
+      { name: "View Model", href: "/files/global-sourcing-model.xlsx" },
+      { name: "View Write-Up", href: "/files/global-sourcing-memorandum.docx" }
+    ]
+  },
+  {
+    slug: "retail-operations-simulation",
+    title: "Retail Operations Simulation",
+    tag: "Excel · Simulation · Operations",
+    text: "Designed a queue simulation to evaluate staffing, throughput, and profitability across scenarios.",
+    details: `Problem: Evaluate how staffing configurations impact profitability and customer wait times in a retail setting.
+
+Approach: Built a line queue simulation model using Excel to simulate 30 days of operations, incorporating variables such as arrival rates, product mix, pricing, and costs. Tested multiple scenarios including 2 stations, 2 + 1 hybrid station, and 3 full-service stations.
+
+Key Insight: Adding a third full-service station increased average profit from ~$11K to ~$16K while reducing wait times from ~80 minutes to ~7 minutes.
+
+Conclusion: Recommended implementing a third full-service station to maximize throughput, minimize wait times, and drive the highest profitability.`,
+    previewImage: null,
+    files: [
+      { name: "View Assignment", href: "/files/retail-operations-assignment.pdf" },
+      { name: "View Model", href: "/files/retail-operations-model.xlsx" },
+      { name: "View Write-Up", href: "/files/retail-operations-memorandum.docx" }
+    ]
+  }
+];
+
+const getCardImage = (project) =>
+  project.previewImage || project.screenshots?.[0]?.sources?.[0] || project.screenshots?.[0]?.src || null;
+
+const scrollToSection = (id, behavior) => {
+  document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+};
+
 export default function AmanLandingPage() {
   const stats = [
     { label: "Years researching markets", value: "6+" },
@@ -27,72 +110,79 @@ export default function AmanLandingPage() {
     },
   ];
 
-  const projects = [
-    {
-      title: "Global Sourcing Optimization",
-      tag: "Excel · Optimization · Supply Chain",
-      text: "Modeled cost-optimal supplier allocation using constraints on pricing, freight, exchange rates, and capacity.",
-      details: `Problem: Identify the lowest-cost supplier mix to fulfill a 10M lb contract under changing pricing conditions and supply constraints.
-
-Approach: Developed an Excel optimization model evaluating four scenarios including pre/post pandemic pricing and international sourcing. Incorporated constraints such as mix percentages, supplier capacity, freight costs, and currency exchange rates.
-
-Key Insight: Introducing international suppliers and optimizing mix constraints significantly reduced total cost compared to US-only sourcing strategies.
-
-Conclusion: Demonstrated that global diversification and constraint-based optimization can materially improve margins under volatile pricing environments.`,
-      files: [
-        { name: "View Assignment", href: "/files/global-sourcing-assignment.pdf" },
-        { name: "View Model", href: "/files/global-sourcing-model.xlsx" },
-        { name: "View Write-Up", href: "/files/global-sourcing-memorandum.docx" }
-      ]
-    },
-    {
-      title: "Retail Operations Simulation",
-      tag: "Excel · Simulation · Operations",
-      text: "Designed a queue simulation to evaluate staffing, throughput, and profitability across scenarios.",
-      details: `Problem: Evaluate how staffing configurations impact profitability and customer wait times in a retail setting.
-
-Approach: Built a line queue simulation model using Excel to simulate 30 days of operations, incorporating variables such as arrival rates, product mix, pricing, and costs. Tested multiple scenarios including 2 stations, 2 + 1 hybrid station, and 3 full-service stations.
-
-Key Insight: Adding a third full-service station increased average profit from ~$11K to ~$16K while reducing wait times from ~80 minutes to ~7 minutes.
-
-Conclusion: Recommended implementing a third full-service station to maximize throughput, minimize wait times, and drive the highest profitability.`,
-      files: [
-        { name: "View Assignment", href: "/files/retail-operations-assignment.pdf" },
-        { name: "View Model", href: "/files/retail-operations-model.xlsx" },
-        { name: "View Write-Up", href: "/files/retail-operations-memorandum.docx" }
-      ]
-    },
-    {
-      title: "Institutional Options Flow Analyzer",
-      tag: "Python · Options Flow · Signal Engine",
-      text: "Built an analysis engine that aggregates sweeps, block trades, and sentiment inputs.",
-      details: "Engineered a system to track institutional options activity including sweeps, blocks, and repeat trades. Designed scoring logic based on premium concentration, call/put imbalance, and positioning signals to identify high-conviction setups.",
-      files: [],
-      screenshots: [
-        {
-          src: "/screenshots/Screenshot 2026-12-08 165010.png",
-          title: "Flow Trade (Sweep Flow)",
-          description: "The page users land on after logging in. It groups each day's institutional sweeps by stock and grades each one from A+ to D. Each card shows the contract, the premium, how strong the conviction looks, and a one-line read of the setup, such as whether the trade goes with or against the stock's current momentum. Filter buttons narrow the board to clean, caution or contrarian setups.\n\nMy role: Co-designed and helped set up the page."
-        },
-        {
-          sources: [
-            "/screenshots/Screenshot 2026-12-08 165200.png",
-            "/screenshots/Screenshot 2026-12-08 165213.png"
-          ],
-          title: "Ticker Filter",
-          description: "A screening tool for digging into one stock or the whole market. Users filter a day's institutional orders by ticker, minimum premium, calls or puts, order type, buyer or seller, days to expiration, and whether the trade looks like a new position. Results come back sorted by premium. A summary bar flags when one contract makes up an unusual share of the buying.\n\nMy role: Came up with the idea for the page."
-        },
-        {
-          src: "/screenshots/Screenshot 2026-12-08 164848.png",
-          title: "iPhone & iPad app",
-          description: "A mobile version of the platform. The left panel lists the day's biggest net buyers and sellers of options premium. The ticker view plots dark-pool price levels on an intraday chart and tags each level as accumulation or distribution. A gamma panel shows the call wall, put wall, and flip level.\n\nMy role: Built the first beta in React Native (Expo). The founder finished it into the production app shown here.\n\nDisclaimer: Not financial advice."
-        }
-      ]
-    }
-  ];
-
-  const [activeProject, setActiveProject] = React.useState(null);
+  const [activeSlug, setActiveSlug] = React.useState(null);
   const [activeProjectTab, setActiveProjectTab] = React.useState("Overview");
+  const activeProject = projects.find((project) => project.slug === activeSlug) || null;
+  const activeSlugRef = React.useRef(null);
+
+  // Keep the open modal in step with the URL hash: direct links, refreshes,
+  // new tabs, and back/forward all go through here.
+  React.useEffect(() => {
+    const syncWithHash = (isInitialLoad) => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const behavior = isInitialLoad ? "instant" : "smooth";
+      const project = projects.find((item) => item.slug === hash);
+
+      if (project) {
+        if (activeSlugRef.current !== project.slug) setActiveProjectTab("Overview");
+        activeSlugRef.current = project.slug;
+        setActiveSlug(project.slug);
+        scrollToSection("portfolio", behavior);
+        return;
+      }
+
+      const wasModalOpen = activeSlugRef.current !== null;
+      activeSlugRef.current = null;
+      setActiveSlug(null);
+      // Closing a modal (e.g. with Back) should leave the visitor where they were.
+      if (!wasModalOpen && SECTION_IDS.includes(hash)) scrollToSection(hash, behavior);
+    };
+
+    syncWithHash(true);
+    const onNavigate = () => syncWithHash(false);
+    window.addEventListener("hashchange", onNavigate);
+    window.addEventListener("popstate", onNavigate);
+    return () => {
+      window.removeEventListener("hashchange", onNavigate);
+      window.removeEventListener("popstate", onNavigate);
+    };
+  }, []);
+
+  const openProject = (slug) => {
+    if (window.location.hash !== `#${slug}`) {
+      window.history.pushState({ projectModal: true }, "", `#${slug}`);
+    }
+    activeSlugRef.current = slug;
+    setActiveSlug(slug);
+    setActiveProjectTab("Overview");
+  };
+
+  const closeProject = React.useCallback(() => {
+    // Opened from a card on this page: step back so Back/Forward stay intuitive.
+    if (window.history.state?.projectModal) {
+      window.history.back();
+      return;
+    }
+    // Arrived via a direct link: swap the URL to the portfolio section without leaving the site.
+    window.history.replaceState(null, "", "#portfolio");
+    activeSlugRef.current = null;
+    setActiveSlug(null);
+  }, []);
+
+  // While a modal is open: Escape closes it and the page behind it stops scrolling.
+  React.useEffect(() => {
+    if (!activeSlug) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") closeProject();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeSlug, closeProject]);
 
   const experience = [
     {
@@ -128,12 +218,12 @@ Conclusion: Recommended implementing a third full-service station to maximize th
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white">
-      <section id="top" className="relative overflow-hidden">
+      <section id="about" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.25),transparent_30%),radial-gradient(circle_at_left,rgba(16,185,129,0.18),transparent_28%),linear-gradient(to_bottom,rgba(255,255,255,0.02),rgba(255,255,255,0))]" />
         <div className="relative mx-auto max-w-7xl px-6 py-8 md:px-10">
           <header className="flex items-center py-4">
             <nav className="flex gap-6 text-sm text-white/70">
-              <a href="#top" className="transition hover:text-white">About</a>
+              <a href="#about" className="transition hover:text-white">About</a>
               <a href="#experience" className="transition hover:text-white">Experience</a>
               <a href="#portfolio" className="transition hover:text-white">Portfolio</a>
               <a href="#contact" className="transition hover:text-white">Let’s Connect</a>
@@ -152,11 +242,27 @@ Conclusion: Recommended implementing a third full-service station to maximize th
                 Hi, I’m Aman.
               </h1>
               <p className="mt-4 text-lg text-white/70">
-                Welcome to my space.
+                Investment Research · Quantitative Finance · Financial Technology
               </p>
               <p className="mt-6 text-base leading-8 text-white/70">
                 I’m an Economics graduate focused on finance, equity research, and systematic trading. I build practical tools using Python, quantitative models, and AI-assisted workflows to better understand markets and improve investment decisions.
               </p>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a
+                  href="#portfolio"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-medium text-neutral-950 transition hover:bg-white/85 sm:w-auto"
+                >
+                  View Portfolio <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={RESUME_HREF}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-white/15 px-6 py-3 text-sm font-medium text-white/80 transition hover:bg-white/5 hover:text-white sm:w-auto"
+                >
+                  View Resume
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -199,48 +305,87 @@ Conclusion: Recommended implementing a third full-service station to maximize th
         </div>
 
         <div className="grid items-stretch gap-5 md:grid-cols-3">
-          {projects.map((project) => (
-            <div
-              key={project.title}
-              onClick={() => {
-                setActiveProject(project);
-                setActiveProjectTab("Overview");
-              }}
-              className="cursor-pointer group flex h-full flex-col rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-white/20"
-            >
-              <div className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">{project.tag}</div>
-              <h3 className="mt-4 text-xl font-medium leading-8">{project.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-white/65">{project.text}</p>
-              {project.screenshots?.[0] && (
-                <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
-                  <img
-                    src={project.screenshots[0].sources?.[0] || project.screenshots[0].src}
-                    alt={project.screenshots[0].title}
-                    className="h-44 w-full object-cover object-top"
-                  />
+          {projects.map((project) => {
+            const cardImage = getCardImage(project);
+            return (
+              <a
+                key={project.slug}
+                href={`#${project.slug}`}
+                onClick={(event) => {
+                  // Let modified clicks (new tab/window) use the real link.
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  openProject(project.slug);
+                }}
+                aria-label={`View project: ${project.title}`}
+                className="group flex h-full flex-col rounded-[28px] border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-6 transition hover:-translate-y-1 hover:border-emerald-300/30 hover:shadow-[0_12px_40px_-12px_rgba(16,185,129,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/50"
+              >
+                <div className="text-xs uppercase tracking-[0.22em] text-emerald-200/80">{project.tag}</div>
+                <h3 className="mt-4 text-xl font-medium leading-8">{project.title}</h3>
+                <p className="mt-4 flex-1 text-sm leading-7 text-white/65">{project.text}</p>
+                <div className="mt-5 h-44 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
+                  {cardImage ? (
+                    <img
+                      src={cardImage}
+                      alt={`${project.title} preview`}
+                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                    />
+                  ) : (
+                    <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
+                      <div className="text-xs uppercase tracking-[0.22em] text-white/35">Includes</div>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        {project.files.map((file) => (
+                          <span
+                            key={file.href}
+                            className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/55"
+                          >
+                            {file.name.replace(/^View\s+/i, "")}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-              <div className="mt-auto pt-8 text-sm text-white/45">Click to view details</div>
-            </div>
-          ))}
+                <div className="flex items-center gap-2 pt-6 text-sm text-white/55 transition group-hover:text-emerald-200">
+                  View project
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                </div>
+              </a>
+            );
+          })}
         </div>
 
         {activeProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6" onClick={() => setActiveProject(null)}>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6" onClick={closeProject}>
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               className="max-h-[94vh] w-[96vw] max-w-6xl overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900 p-5 sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-semibold sm:text-3xl">{activeProject.title}</h3>
+                <h3 id="project-modal-title" className="text-2xl font-semibold sm:text-3xl">{activeProject.title}</h3>
                 <button
                   className="shrink-0 rounded-lg border border-white/20 px-3 py-1.5 text-sm text-white/70 transition hover:bg-white/10"
-                  onClick={() => setActiveProject(null)}
+                  onClick={closeProject}
                   aria-label="Close project details"
                 >
                   Close
                 </button>
               </div>
+
+              {activeProject.liveLink && (
+                <a
+                  href={activeProject.liveLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-200 transition hover:bg-emerald-400/15"
+                >
+                  {activeProject.liveLink.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
 
               {activeProject.files.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-4">
@@ -261,7 +406,16 @@ Conclusion: Recommended implementing a third full-service station to maximize th
               )}
 
               {activeProject.files.length === 0 || activeProjectTab === "Overview" ? (
-                <p className="mt-5 whitespace-pre-line leading-7 text-white/70">{activeProject.details}</p>
+                <>
+                  {activeProject.previewImage && (
+                    <img
+                      src={activeProject.previewImage}
+                      alt={`${activeProject.title} preview`}
+                      className="mt-6 max-h-[60vh] w-full rounded-xl border border-white/10 bg-black/30 object-contain"
+                    />
+                  )}
+                  <p className="mt-5 whitespace-pre-line leading-7 text-white/70">{activeProject.details}</p>
+                </>
               ) : activeProjectTab === "Excel Model" ? (
                 <div className="mt-6">
                   {activeProject.files
@@ -348,7 +502,7 @@ Conclusion: Recommended implementing a third full-service station to maximize th
         <div className="flex flex-col gap-4 text-sm text-white/70">
           <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="mailto:abhullar97@gmail.com">abhullar97@gmail.com</a>
           <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="https://www.linkedin.com/in/aman-bhullar-50100b164" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href="/AmanBhullarResume2026.pdf" target="_blank" rel="noreferrer">View Resume</a>
+          <a className="rounded-2xl border border-white/10 px-5 py-3 transition hover:bg-white/5 w-fit" href={RESUME_HREF} target="_blank" rel="noreferrer">View Resume</a>
         </div>
       </section>
     </div>
